@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Jogos Educativos</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <main class="container">
+        <section class="login-card">
+
+            <div class="logo">
+                <span>🎮</span>
+                <h1>Plataforma de Jogos</h1>
+                <p>Aprender também pode ser divertido!</p>
+            </div>
+
+            <h2>Acesse sua conta</h2>
+            <p class="description">
+                Entre com suas credenciais escolares para continuar.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="matricula">Matrícula escolar</label>
+                    <input
+                        type="text"
+                        id="matricula"
+                        placeholder="Digite sua matrícula"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha ou PIN</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
+
+                <p id="mensagemErro" class="error-message"></p>
+
+                <button type="submit">Entrar</button>
+
+            </form>
+
+            <p class="footer">
+                Ambiente exclusivo para alunos da escola.
+            </p>
+
+        </section>
+    </main>
+
+    <script src="../auth.js"></script>
+</body>
+</html>

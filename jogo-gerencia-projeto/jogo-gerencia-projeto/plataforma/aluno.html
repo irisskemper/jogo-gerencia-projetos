@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Aluno</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <main class="container">
+        <section class="login-card">
+
+            <div class="logo">
+                <span>🎮</span>
+                <h1>Bem-vindo à Plataforma!</h1>
+            </div>
+
+            <div id="dadosAluno">
+                <p>Carregando informações...</p>
+            </div>
+            <a href="catalogo.html" class="botao-jogo">
+                🎮 Explorar catálogo de jogos
+            </a>
+            <a href="ranking.html" class="botao-jogo">
+                🏆 Consultar ranking
+            </a>
+
+            <button id="sair">Sair da plataforma</button>
+
+        </section>
+    </main>
+
+    <script>
+        // Recuperando os dados do aluno
+        const dados = sessionStorage.getItem("alunoLogado");
+
+        // Verificando se existe um aluno autenticado
+        if (!dados) {
+
+            window.location.href = "index.html";
+
+        } else {
+
+            const aluno = JSON.parse(dados);
+
+            // Exibindo as informações do aluno
+            document.getElementById("dadosAluno").innerHTML = `
+                <h2>Olá, ${aluno.nome}!</h2>
+                <p><strong>Matrícula:</strong> ${aluno.matricula}</p>
+                <p><strong>Turma:</strong> ${aluno.turma}</p>
+                <p><strong>Faixa etária:</strong> ${aluno.faixaEtaria}</p>
+            `;
+        }
+
+        // Encerrando o acesso
+        document.getElementById("sair").addEventListener("click", function() {
+
+            sessionStorage.removeItem("alunoLogado");
+
+            window.location.href = "index.html";
+
+        });
+    </script>
+
+</body>
+</html>

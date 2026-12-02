@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranking dos Jogos</title>
+<link rel="stylesheet" href="../css/ranking.css">
+</head>
+<body>
+<main class="ranking-container">
+<a class="voltar" href="aluno.html">← Voltar</a>
+<header><p class="eyebrow">PLATAFORMA ESCOLAR</p><h1>🏆 Ranking dos jogos</h1><p>Confira os recordes pessoais de cada jogo e dificuldade.</p></header>
+<section class="painel-filtros">
+<div><label for="jogoRanking">Jogo</label><select id="jogoRanking"></select></div>
+<div class="niveis" role="tablist" aria-label="Nível de dificuldade">
+<button type="button" data-nivel="facil" class="aba ativa">Fácil</button>
+<button type="button" data-nivel="medio" class="aba">Médio</button>
+<button type="button" data-nivel="dificil" class="aba">Difícil</button>
+</div>
+</section>
+<p id="infoRanking" class="info-ranking" aria-live="polite"></p>
+<div class="tabela-wrap"><table><thead><tr><th>Posição</th><th>Aluno</th><th>Turma</th><th>Pontuação</th></tr></thead><tbody id="corpoRanking"></tbody></table></div>
+<p id="rankingVazio" class="vazio hidden">Ainda não há pontuações registradas para este jogo e nível.</p>
+<footer>Em caso de empate, tem prioridade quem alcançou a pontuação primeiro.</footer>
+</main>
+<script src="../jogos-dados.js"></script>
+<script src="../pontuacao.js"></script>
+<script src="../ranking.js"></script>
+</body></html>

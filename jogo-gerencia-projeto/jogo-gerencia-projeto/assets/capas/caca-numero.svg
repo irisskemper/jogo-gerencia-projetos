@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d4ed8"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+<rect width="800" height="420" rx="28" fill="url(#g)"/>
+<circle cx="650" cy="90" r="100" fill="#fff" opacity=".12"/><circle cx="120" cy="360" r="150" fill="#fff" opacity=".10"/>
+<g fill="#fff" font-family="Arial,sans-serif" text-anchor="middle"><text x="400" y="205" font-size="130">🔢</text><text x="400" y="300" font-size="38" font-weight="bold">CAÇA AO NÚMERO</text></g></svg>

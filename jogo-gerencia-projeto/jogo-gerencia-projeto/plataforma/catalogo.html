@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Jogos</title>
+<link rel="stylesheet" href="../css/catalogo.css">
+</head>
+<body>
+<main class="catalogo-container">
+<header class="catalogo-header">
+<a class="voltar" href="aluno.html">← Voltar à área do aluno</a>
+<p class="sobretitulo">PLATAFORMA ESCOLAR</p>
+<h1>Catálogo de jogos</h1>
+<p class="subtitulo" id="boasVindas">Jogos disponíveis para sua turma.</p>
+</header>
+<section class="filtros" aria-label="Filtros do catálogo">
+<div class="campo-filtro busca"><label for="busca">Buscar jogo</label><input type="search" id="busca" placeholder="Digite o nome do jogo..."></div>
+<div class="campo-filtro"><label for="categoria">Categoria</label><select id="categoria"><option value="todas">Todas</option><option value="raciocinio">Raciocínio lógico</option><option value="matematica">Matemática</option><option value="idiomas">Idiomas</option></select></div>
+<div class="campo-filtro"><label for="dificuldade">Dificuldade</label><select id="dificuldade"><option value="todas">Todas</option><option value="facil">Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option></select></div>
+</section>
+<div class="linha-resultados"><p id="quantidadeResultados" aria-live="polite"></p><button type="button" id="limparFiltros" class="limpar">Limpar filtros</button></div>
+<section id="listaJogos" class="grade-jogos" aria-label="Jogos disponíveis"></section>
+<p id="semResultados" class="sem-resultados hidden">Nenhum jogo ativo é compatível com sua turma/faixa etária ou com os filtros selecionados.</p>
+<section id="seletorDificuldade" class="area-jogo hidden" aria-label="Seleção de dificuldade">
+<div class="area-jogo-topo"><div><h2 id="tituloSelecao">Escolha a dificuldade</h2><p>Selecione um dos níveis habilitados para este jogo.</p></div><button id="fecharSelecao" class="limpar" type="button">Cancelar</button></div>
+<div id="opcoesDificuldade" class="opcoes-dificuldade"></div>
+</section>
+<section id="areaJogo" class="area-jogo hidden" aria-label="Jogo selecionado">
+<div class="area-jogo-topo"><div><h2 id="tituloJogoAtual">Jogo</h2><p>O jogo está sendo executado nesta página.</p></div><button id="fecharJogo" class="limpar" type="button">Fechar jogo</button></div>
+<iframe id="quadroJogo" title="Jogo educativo" src="about:blank" allow="fullscreen"></iframe>
+</section>
+<footer>Plataforma Escolar de Jogos Educativos</footer>
+</main>
+<script src="../jogos-dados.js"></script>
+<script src="../pontuacao.js"></script>
+<script src="../catalogo.js"></script>
+</body></html>

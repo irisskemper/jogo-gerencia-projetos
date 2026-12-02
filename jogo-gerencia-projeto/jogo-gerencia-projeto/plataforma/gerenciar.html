@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerenciar catálogo de jogos</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/gerenciar.css">
+</head>
+<body>
+<main class="gestao-container">
+<header class="gestao-header">
+<a href="admin.html" class="voltar-admin">← Voltar ao painel</a>
+<p class="eyebrow">ÁREA DO PROFESSOR</p>
+<h1>Gerenciamento do catálogo</h1>
+<p>Cadastre, configure, edite e ative ou inative os jogos da plataforma.</p>
+</header>
+
+<section class="formulario-box">
+<div class="secao-titulo"><div><h2 id="tituloFormulario">Cadastrar novo jogo</h2><p>Preencha os campos obrigatórios para disponibilizar o jogo no catálogo.</p></div></div>
+<form id="formJogo">
+<input type="hidden" id="idJogo">
+<div class="campos-grid">
+<div class="campo span-2"><label for="titulo">Título *</label><input id="titulo" maxlength="80" required placeholder="Ex.: Caça ao Número Secreto"></div>
+<div class="campo span-2"><label for="descricao">Descrição pedagógica *</label><textarea id="descricao" rows="3" maxlength="300" required placeholder="Descreva o objetivo pedagógico do jogo"></textarea></div>
+<div class="campo"><label for="turmas">Turma(s) permitida(s)</label><input id="turmas" placeholder="Ex.: 5º Ano, 6º Ano"></div>
+<div class="campo"><label for="idadeMin">Idade mínima</label><input id="idadeMin" type="number" min="3" max="100" placeholder="Ex.: 10"></div>
+<div class="campo"><label for="idadeMax">Idade máxima</label><input id="idadeMax" type="number" min="3" max="100" placeholder="Ex.: 13"></div>
+<div class="campo span-2"><label for="caminho">Caminho interno dos arquivos do jogo *</label><input id="caminho" required placeholder="Ex.: jogo.html"><small>Informe um caminho relativo dentro da plataforma. Links externos não são aceitos.</small></div>
+<div class="campo span-2"><label for="imagem">Caminho interno da imagem de capa (opcional)</label><input id="imagem" placeholder="Ex.: ../assets/capas/meu-jogo.svg"></div>
+<div class="campo span-2"><span class="rotulo">Níveis de dificuldade habilitados *</span><div class="opcoes">
+<label><input type="checkbox" name="dificuldades" value="facil"> Fácil</label>
+<label><input type="checkbox" name="dificuldades" value="medio"> Médio</label>
+<label><input type="checkbox" name="dificuldades" value="dificil"> Difícil</label>
+</div></div>
+<div class="campo"><label for="status">Status *</label><select id="status" required><option value="ativo">Ativo</option><option value="inativo">Inativo</option></select></div>
+<div class="campo"><label for="categoria">Categoria</label><select id="categoria"><option value="raciocinio">Raciocínio lógico</option><option value="matematica">Matemática</option><option value="idiomas">Idiomas</option><option value="outros">Outros</option></select></div>
+</div>
+<p id="mensagemFormulario" class="mensagem" role="status"></p>
+<div class="acoes-form"><button type="submit" class="btn-principal" id="salvarJogo">Cadastrar jogo</button><button type="button" class="btn-secundario hidden" id="cancelarEdicao">Cancelar edição</button></div>
+</form>
+</section>
+
+<section class="lista-box">
+<div class="secao-titulo"><div><h2>Jogos cadastrados</h2><p>Alterações de status são refletidas no catálogo dos alunos.</p></div><span id="totalJogos" class="contador"></span></div>
+<div id="listaGerenciamento" class="lista-gerenciamento"></div>
+<p id="listaVazia" class="vazio hidden">Nenhum jogo cadastrado.</p>
+</section>
+</main>
+<script src="../jogos-dados.js"></script>
+<script src="../gerenciar.js"></script>
+</body></html>

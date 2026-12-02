@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Professor</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <main class="container">
+        <section class="card-login">
+
+            <h1>Painel Administrativo</h1>
+
+            <p id="boasVindas"></p>
+
+            <h2>Menu administrativo</h2>
+
+            <nav class="menu-admin">
+                <a href="gerenciar.html">Gerenciar jogos</a>
+                <a href="ranking.html">Consultar ranking</a>
+            </nav>
+
+            <button type="button" id="sair">
+                Sair
+            </button>
+
+        </section>
+    </main>
+
+    <script>
+        // Recupera os dados do usuário logado
+        const usuario = JSON.parse(
+            sessionStorage.getItem("usuarioLogado")
+        );
+
+        // Verifica se o usuário é professor
+        if (!usuario || usuario.perfil !== "professor") {
+
+            alert("Você não tem permissão para acessar esta página.");
+
+            window.location.href = "index.html";
+
+        } else {
+
+            document.getElementById("boasVindas").textContent =
+                "Bem-vindo(a), " + usuario.nome + "!";
+
+        }
+
+        // Encerrar sessão
+        document.getElementById("sair").addEventListener("click", function() {
+
+            sessionStorage.removeItem("usuarioLogado");
+            sessionStorage.removeItem("alunoLogado");
+
+            window.location.href = "index.html";
+
+        });
+    </script>
+
+</body>
+</html>

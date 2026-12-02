@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Caça ao Número Secreto</title>
+
+    <link rel="stylesheet" href="../css/jogo.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <a href="aluno.html" class="back-link">← Voltar</a>
+
+            <div class="header-title">
+                <span class="game-icon">🔢</span>
+                <h1>Caça ao Número Secreto</h1>
+                <p>Use seu raciocínio lógico para encontrar o número!</p>
+            </div>
+        </header>
+
+        <section class="game-card">
+
+            <div id="areaDificuldade">
+
+                <h2>Escolha a dificuldade</h2>
+
+                <p class="instruction">
+                    Selecione um nível para começar a jogar.
+                </p>
+
+                <div class="difficulty-options">
+
+                    <button class="difficulty easy" data-level="facil">
+                        <strong>Fácil</strong>
+                        <span>Números de 1 a 20</span>
+                        <small>-100 pontos por erro</small>
+                    </button>
+
+                    <button class="difficulty medium" data-level="medio">
+                        <strong>Médio</strong>
+                        <span>Números de 1 a 100</span>
+                        <small>-60 pontos por erro</small>
+                    </button>
+
+                    <button class="difficulty hard" data-level="dificil">
+                        <strong>Difícil</strong>
+                        <span>Números de 1 a 500</span>
+                        <small>-40 pontos por erro</small>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="areaJogo" class="hidden">
+
+                <div class="game-info">
+
+                    <div class="info-box">
+                        <span>Dificuldade</span>
+                        <strong id="nivelAtual"></strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Tentativas</span>
+                        <strong id="tentativas">0</strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Pontuação</span>
+                        <strong id="pontuacao">1000</strong>
+                    </div>
+
+                </div>
+
+                <div class="game-instructions">
+
+                    <h2>Encontre o número secreto!</h2>
+
+                    <p id="intervalo">
+                        Digite um número entre 1 e 20.
+                    </p>
+
+                </div>
+
+                <form id="formPalpite">
+
+                    <label for="palpite">Seu palpite:</label>
+
+                    <div class="guess-input">
+
+                        <input
+                            type="number"
+                            id="palpite"
+                            placeholder="Digite um número"
+                            required
+                        >
+
+                        <button type="submit" id="botaoTentar">
+                            Tentar
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div id="mensagem" class="message">
+                    Boa sorte! Faça seu primeiro palpite.
+                </div>
+
+                <div class="history">
+
+                    <h3>Histórico de tentativas</h3>
+
+                    <ul id="historico">
+                        <li>Nenhuma tentativa realizada.</li>
+                    </ul>
+
+                </div>
+
+                <div id="areaVitoria" class="victory hidden">
+
+                    <h2>🎉 Parabéns! Você acertou!</h2>
+
+                    <p id="resultadoFinal"></p>
+                    <a id="linkRanking" href="ranking.html" target="_top">Ver ranking</a>
+
+                    <button id="jogarNovamente">
+                        Jogar novamente
+                    </button>
+
+                </div>
+
+                <button id="trocarDificuldade" class="secondary-button">
+                    Trocar dificuldade
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Plataforma Escolar de Jogos Educativos
+        </footer>
+
+    </main>
+
+    <script src="../jogo.js"></script>
+
+</body>
+</html>
